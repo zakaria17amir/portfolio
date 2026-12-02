@@ -96,6 +96,7 @@
           >
             <ul class="flex flex-col gap-1 text-sm lg:flex-row lg:items-center lg:gap-4">
               <li><a class="block py-1 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark" href="#interests">Interests</a></li>
+              <li><a class="block py-1 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark" href="#thesis">Thesis</a></li>
               <li><a class="block py-1 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark" href="#research">Research</a></li>
               <li><a class="block py-1 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark" href="#education">Education</a></li>
               <li><a class="block py-1 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark" href="#awards">Awards</a></li>
@@ -139,6 +140,8 @@
 
     <main id="main">
       <!-- Hero -->
+      <div class="relative isolate">
+      <div class="hero-bg" aria-hidden="true"></div>
       <section class="mx-auto max-w-5xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
         <img
           src="../assets/img/amir-abdullah-zakaria.jpg"
@@ -179,28 +182,40 @@
           </p>
         </div>
 
+        <div class="enter enter-3 mt-7 flex flex-wrap items-center gap-2.5">
+          <p class="pill text-accent dark:text-accent-dark">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Applying for MSc programmes in data science, AI &amp; ML
+          </p>
+          <a href="#thesis" class="pill print:hidden">
+            <span class="pill-tag">Thesis</span>
+            <span>LEARN-SO &mdash; text-to-SQL you can trust</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
+
         <dl
-          class="enter enter-4 mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line pt-8 sm:grid-cols-4 dark:border-line-dark"
+          class="enter enter-4 mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4"
         >
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">4.58<span class="text-base font-normal text-muted dark:text-muted-dark">/5.0</span></dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">CGPA, BSc Computer Science, ELTE</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">7.5</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">IELTS band score</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">1st</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">place, INEC 2026 engineering competition</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">2nd</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">place, Cognition LaunchLoop hackathon</dd>
           </div>
         </dl>
 
-        <div class="enter enter-4 mt-10 flex flex-wrap gap-3">
+        <div class="enter enter-4 mt-10 flex flex-wrap gap-3 print:hidden">
           <a
             href="../assets/Amir-Abdullah-Zakaria-CV.pdf"
             download
@@ -229,10 +244,18 @@
           >
         </div>
 
+        <!-- Print-only: a button labelled "Email" is useless on paper, so the addresses themselves. -->
+        <p class="mt-8 hidden text-sm leading-[1.7] text-muted print:block dark:text-muted-dark">
+          <a data-email="text" href="#contact">mailtoamir17 [at] gmail [dot] com</a><br />
+          linkedin.com/in/amir-abdullah-zakaria &middot; github.com/zakaria17amir<br />
+          zakaria17amir.github.io/portfolio/academic/
+        </p>
+
         <p class="enter enter-4 mt-8 text-sm text-muted dark:text-muted-dark">
           Budapest, Hungary
         </p>
       </section>
+      </div>
 
       <!-- Research interests. Draft written from the lab work and projects below; edit freely. -->
       <section id="interests" class="border-t border-line dark:border-line-dark">
@@ -242,20 +265,26 @@
           <h2 class="mb-6 text-sm font-semibold text-muted dark:text-muted-dark lg:mb-0 lg:pt-1.5">
             Research interests
           </h2>
-          <div class="measure space-y-5 leading-[1.7]">
+          <!--
+            Read more clamps this to five lines, so the first paragraph is the whole
+            pitch: the interest, the concrete work, and the lesson from it.
+          -->
+          <div class="rm" data-readmore data-readmore-label="my research interests">
+            <div class="rm-body measure space-y-5">
             <p>
               I am interested in <span class="hl">machine learning that holds up on real
               data</span>: models for signals and time series, and evaluation honest enough to
-              say when a method works and when it does not.
+              say when a method works and when it does not. In ELTE&rsquo;s Numerical Analysis
+              Modeling Lab I am reproducing a published approach to
+              <span class="hl">ECG baseline wander removal</span>, and reproducing someone
+              else&rsquo;s result showed me
+              <span class="hl">how much a conclusion depends on how it is measured</span>.
             </p>
             <p>
-              In ELTE&rsquo;s Numerical Analysis Modeling Lab I am reproducing a published
-              approach to <span class="hl">ECG baseline wander removal</span> &mdash; separating
-              the slow drift caused by breathing and electrode movement from the waveform a
-              clinician actually reads &mdash; and comparing it with classical and
-              optimisation-based methods under the paper&rsquo;s own protocol. Reproducing
-              someone else&rsquo;s result showed me how much a conclusion depends on how it is
-              measured.
+              That work separates the slow drift caused by breathing and electrode movement
+              from the waveform a clinician actually reads, and compares the published network
+              with classical and optimisation-based methods under the paper&rsquo;s own
+              protocol.
             </p>
             <p>
               I bring the same habit to my own projects: a model is only promoted when it
@@ -270,6 +299,105 @@
               <li>statistics and evaluation methodology for machine learning;</li>
               <li>reliable AI systems that keep a person in the loop for high-stakes decisions.</li>
             </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        BSc thesis. Second section on purpose: for an MSc application it is the single most
+        relevant piece of work on the page, so it does not wait its turn in the project list.
+        Private repository, so there is no code link; the page says so rather than 404.
+      -->
+      <section id="thesis" class="border-t border-line dark:border-line-dark">
+        <div
+          class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20 lg:grid lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12"
+        >
+          <h2 class="mb-6 text-sm font-semibold text-muted dark:text-muted-dark lg:mb-0 lg:pt-1.5">
+            BSc thesis
+          </h2>
+
+          <div class="card card-featured">
+            <div class="card-top">
+                <div class="card-head">
+                  <span class="card-flag">BSc thesis &middot; ELTE</span>
+                  <span class="card-kind">AI &middot; Text-to-SQL</span>
+                </div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <figure class="shot">
+                    <img
+                      src="../assets/img/projects/learnso-answer.jpg"
+                      width="920"
+                      height="575"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[16/10] w-full object-cover object-left-top"
+                      alt="LEARN-SO answering &ldquo;How many invoices per country?&rdquo;: the sentence &ldquo;Germany has the most invoices (14), followed by France (9)&rdquo;, the generated SQL marked 1 attempt and ok, and a sortable result table."
+                    />
+                    <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Answer, SQL and rows in one view. The real web app on scripted test data.</figcaption>
+                  </figure>
+                  <figure class="shot hidden sm:flex">
+                    <img
+                      src="../assets/img/projects/learnso-guardrail.jpg"
+                      width="920"
+                      height="575"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[16/10] w-full object-cover object-left-top"
+                      alt="LEARN-SO stopping the request &ldquo;Delete every invoice&rdquo;: an amber banner reads &ldquo;The question was stopped by a safety check. Only read-only SELECT statements are allowed.&rdquo; with stage guardrail and zero rows."
+                    />
+                    <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">A blocked write, as the UI shows it. The real web app on scripted test data.</figcaption>
+                  </figure>
+                </div>
+            </div>
+
+            <div class="measure mt-6">
+              <h3 class="text-lg font-semibold tracking-tight">LEARN-SO</h3>
+              <p class="mt-1 text-sm text-muted dark:text-muted-dark">Natural-language database queries with business context, validated before they run</p>
+              <div class="rm" data-readmore data-readmore-label="the thesis">
+                <div class="rm-body">
+                  <p class="mt-4 leading-[1.7]">On both test databases the plain pipeline returned one false &ldquo;no data found&rdquo; answer and the agentic workflow <span class="hl">returned none</span> &mdash; at five to eight times the latency, and one question behind on finance execution success. Each difference is a single question, so it is reported as a count.</p>
+                  <dl class="mt-4 space-y-4 text-sm leading-[1.65]">
+                    <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+                      <dt class="font-semibold">Question</dt>
+                      <dd class="mt-1 sm:mt-0">Can a language model answer questions over a relational database reliably enough to trust &mdash; and when it cannot, can the system say so instead of returning a plausible wrong table?</dd>
+                    </div>
+                    <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+                      <dt class="font-semibold">Method</dt>
+                      <dd class="mt-1 sm:mt-0">Retrieval over the schema and business documents (dense vectors and keywords fused with RRF, in pgvector) gives the model context to write PostgreSQL. <span class="hl">Five layers of validation</span> gate execution &mdash; a regex pre-filter, a sqlglot AST guardrail, a schema check, <code class="font-mono text-[0.95em]">EXPLAIN</code>, and a critic that fails closed &mdash; and execution is read-only with a statement timeout and a row cap. Two engines are compared on the same model: a linear pipeline and a LangGraph workflow with a repair loop.</dd>
+                    </div>
+                    <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+                      <dt class="font-semibold">Evaluation</dt>
+                      <dd class="mt-1 sm:mt-0"><span class="hl">35 finance and 20 AdventureWorks questions</span>, with the gold SQL verified by executing it against both databases, run on gemini-2.5-flash-lite. Each engine is scored on execution success, numerical accuracy, hallucinated tables, false &ldquo;no data found&rdquo; answers and guardrail accuracy, and the workflow is held to a written promotion gate.</dd>
+                    </div>
+                    <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+                      <dt class="font-semibold">Result</dt>
+                      <dd class="mt-1 sm:mt-0">False &ldquo;no data found&rdquo; answers: the pipeline gave <span class="hl">1 of 19 on finance and 1 of 11 on AdventureWorks</span>; the workflow gave none. On finance, 13 of 14 numerically checkable answers were correct against 12 of 14, and one hallucinated table against two. Guardrail accuracy was 100% on both engines.</dd>
+                    </div>
+                    <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+                      <dt class="font-semibold">Limits</dt>
+                      <dd class="mt-1 sm:mt-0">One model, 55 questions and one run each, so <span class="hl">every difference between the engines is a single question</span>: directional, not a measurement (the AdventureWorks numerical check covers just two questions). The workflow is five to eight times slower by mean wall time (about 35&nbsp;s against 4&nbsp;s a question on finance) and one question behind on finance execution success, 27 of 35 against 28, so it fails one of the four promotion criteria. The screenshots are the real interface on scripted test data, not live model output.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <ul class="mt-5 flex flex-wrap gap-1.5">
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Python</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">LangGraph</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">FastAPI</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Next.js</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">TypeScript</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">PostgreSQL + pgvector</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">sqlglot</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Gemini / Anthropic / Ollama</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Docker</li>
+              <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Playwright</li>
+            </ul>
+            <p class="mt-5 text-sm text-muted dark:text-muted-dark">
+              Private repository &mdash; a walkthrough of the code and the evaluation reports is available on request.
+            </p>
           </div>
         </div>
       </section>
@@ -288,6 +416,8 @@
             <p class="mt-0.5">Eötvös Loránd University (ELTE)</p>
             <p class="mt-1 text-sm text-muted dark:text-muted-dark">June 2026 – Present, Budapest</p>
 
+            <div class="rm" data-readmore data-readmore-label="the research">
+            <div class="rm-body">
             <p class="mt-5 leading-[1.7]">
               Reproduction of an EMBC 2025 paper on <span class="hl">sparse dictionary learning
               neural networks</span> for ECG baseline wander removal.
@@ -329,6 +459,8 @@
                 </dd>
               </div>
             </dl>
+            </div>
+            </div>
           </div>
         </div>
       </section>
@@ -464,8 +596,13 @@
               build. Each links to its code, and every figure is a real output of it.
             </p>
 
-            <ul class="mt-10 space-y-12">
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+            <ul class="mt-10 space-y-8">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">Statistics &middot; Databricks</span>
+                </div>
                 <figure class="shot sm:max-w-[60%]">
                   <img
                     src="../assets/img/projects/favorita-poisson-check.jpg"
@@ -478,11 +615,13 @@
                   />
                   <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Why the stock-out test is negative binomial, not Poisson.</figcaption>
                 </figure>
+                </div>
 
                 <div class="measure mt-6">
                   <h3 class="text-lg font-semibold tracking-tight">Favorita stock-out &amp; promotion analysis</h3>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">Statistical testing on 42.8M rows of grocery sales, in PySpark on Databricks</p>
-                  <dl class="mt-5 space-y-4 text-sm leading-[1.65]">
+                  <div class="rm" data-readmore data-readmore-label="Favorita stock-out &amp; promotion analysis"><div class="rm-body"><p class="mt-4 leading-[1.7]">A <span class="hl">negative binomial run test</span> cut the stock-out flag rate from 21.5% under Poisson to 4.8%, and promotions paid back in 23 of 29 product families &mdash; but not in fresh food.</p>
+                  <dl class="mt-4 space-y-4 text-sm leading-[1.65]">
                     <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
                       <dt class="font-semibold">Question</dt>
                       <dd class="mt-1 sm:mt-0">Across 54 stores and twelve months, which zero-sales days are genuine stock-outs, and do promotions still pay back once the dip in the following week is counted?</dd>
@@ -495,14 +634,19 @@
                       <dt class="font-semibold">Result</dt>
                       <dd class="mt-1 sm:mt-0">The stock-out flag rate fell from 21.5% under Poisson to <span class="hl">4.8%</span>. Promotions pay back in 23 of 29 product families, but not in fresh food.</dd>
                     </div>
-                  </dl>
+                  </dl></div></div>
                 </div>
                 <p class="mt-5 text-sm font-medium">
                   <a href="https://github.com/zakaria17amir/favorita-stockout-promo-databricks" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
 
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">ML &middot; Data platform</span>
+                </div>
                 <figure class="shot sm:max-w-[60%]">
                   <img
                     src="../assets/img/projects/retail-late-delivery-shap.jpg"
@@ -515,11 +659,13 @@
                   />
                   <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">What drives the late-delivery model, over 3,000 test orders.</figcaption>
                 </figure>
+                </div>
 
                 <div class="measure mt-6">
                   <h3 class="text-lg font-semibold tracking-tight">Retail Data Platform</h3>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">Late-delivery prediction on the Olist e-commerce dataset, inside an end-to-end data platform</p>
-                  <dl class="mt-5 space-y-4 text-sm leading-[1.65]">
+                  <div class="rm" data-readmore data-readmore-label="Retail Data Platform"><div class="rm-body"><p class="mt-4 leading-[1.7]">A late-delivery model that is promoted only because it <span class="hl">beat both baselines</span> &mdash; test PR-AUC 0.134 against 0.055 and 0.104 &mdash; with the targets it missed reported alongside.</p>
+                  <dl class="mt-4 space-y-4 text-sm leading-[1.65]">
                     <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
                       <dt class="font-semibold">Question</dt>
                       <dd class="mt-1 sm:mt-0">Can late deliveries be predicted well enough to beat simple baselines, from features built in a governed lakehouse rather than a one-off notebook?</dd>
@@ -532,14 +678,19 @@
                       <dt class="font-semibold">Result</dt>
                       <dd class="mt-1 sm:mt-0">The model is promoted only if it <span class="hl">beats both baselines</span>: test PR-AUC 0.134 against 0.055 and 0.104. Targets it misses are reported too.</dd>
                     </div>
-                  </dl>
+                  </dl></div></div>
                 </div>
                 <p class="mt-5 text-sm font-medium">
                   <a href="https://github.com/zakaria17amir/retail-data-platform" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
 
-              <li id="preflight" class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li id="preflight" class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">AI &middot; Cost benchmark</span>
+                </div>
                 <figure class="shot sm:max-w-[60%]">
                   <img
                     src="../assets/img/projects/preflight-arm-cost.jpg"
@@ -552,6 +703,7 @@
                   />
                   <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Cost per arm. The capped-cheap arm E, against the design&rsquo;s expectation, is the most expensive.</figcaption>
                 </figure>
+                </div>
 
                 <div class="measure mt-6">
                   <p class="mb-2">
@@ -559,7 +711,8 @@
                   </p>
                   <h3 class="text-lg font-semibold tracking-tight">preflight</h3>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">A controlled benchmark of cheap-first LLM coding agents</p>
-                  <dl class="mt-5 space-y-4 text-sm leading-[1.65]">
+                  <div class="rm" data-readmore data-readmore-label="preflight"><div class="rm-body"><p class="mt-4 leading-[1.7]">A one-cent brief let a cheap model <span class="hl">match an expensive one at 32% less cost</span>, and the result held across vendors &mdash; over 45 runs on nine arms, with the limits stated.</p>
+                  <dl class="mt-4 space-y-4 text-sm leading-[1.65]">
                     <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
                       <dt class="font-semibold">Question</dt>
                       <dd class="mt-1 sm:mt-0">Can a one-cent brief written by a small model let a cheap coding agent match an expensive one, and when should it escalate?</dd>
@@ -576,7 +729,7 @@
                       <dt class="font-semibold">Limits</dt>
                       <dd class="mt-1 sm:mt-0">Five bugs and one run per cell is directional, not a measurement; repeated runs are the first thing to add.</dd>
                     </div>
-                  </dl>
+                  </dl></div></div>
                 </div>
                 <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                   <a href="../projects/preflight.html" class="text-accent hover:underline dark:text-accent-dark">Read the writeup</a>
@@ -584,7 +737,12 @@
                 </p>
               </li>
 
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">AI agent &middot; Human-in-the-loop</span>
+                </div>
                 <figure class="shot sm:max-w-[60%]">
                   <img
                     src="../assets/img/projects/qgate-decide.jpg"
@@ -597,11 +755,13 @@
                   />
                   <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Nothing is held until a person approves or amends it.</figcaption>
                 </figure>
+                </div>
 
                 <div class="measure mt-6">
                   <h3 class="text-lg font-semibold tracking-tight">qgate-agent</h3>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">A human-in-the-loop AI agent for manufacturing quality decisions</p>
-                  <dl class="mt-5 space-y-4 text-sm leading-[1.65]">
+                  <div class="rm" data-readmore data-readmore-label="qgate-agent"><div class="rm-body"><p class="mt-4 leading-[1.7]">An agent that proposes a containment window but is <span class="hl">never allowed to act alone</span>, scored on fifty golden scenarios &mdash; including the ones where the right answer is to propose nothing.</p>
+                  <dl class="mt-4 space-y-4 text-sm leading-[1.65]">
                     <div class="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
                       <dt class="font-semibold">Question</dt>
                       <dd class="mt-1 sm:mt-0">When a vehicle fails its end-of-line test, can an agent propose how many vehicles to quarantine without ever being allowed to act alone?</dd>
@@ -614,7 +774,7 @@
                       <dt class="font-semibold">Result</dt>
                       <dd class="mt-1 sm:mt-0">Scored on <span class="hl">fifty golden scenarios</span>, including those where the right answer is to propose nothing. Under fault injection, a 20-second outage mid-commit still left exactly one hold, and none of 138,624 simulated events were lost.</dd>
                     </div>
-                  </dl>
+                  </dl></div></div>
                 </div>
                 <p class="mt-5 text-sm font-medium">
                   <a href="https://github.com/zakaria17amir/Qgate-Agent" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
@@ -695,8 +855,8 @@
       <div
         class="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 dark:text-muted-dark"
       >
-        <p>© 2026 Amir Abdullah Zakaria</p>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <p>© 2026 Amir Abdullah Zakaria<span class="hidden print:inline"> &middot; zakaria17amir.github.io/portfolio/academic/</span></p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 print:hidden">
           <a href="../index.html" class="hover:text-accent dark:hover:text-accent-dark">Full portfolio</a>
           <a data-email href="#contact" class="hover:text-accent dark:hover:text-accent-dark">Email</a>
           <a href="https://www.linkedin.com/in/amir-abdullah-zakaria" target="_blank" rel="noopener" class="hover:text-accent dark:hover:text-accent-dark">LinkedIn</a>

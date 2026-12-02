@@ -635,7 +635,8 @@
   .shot,
   #approach li,
   #experience li,
-  .card-top {
+  .card-top,
+  .card .measure {
     break-inside: avoid;
   }
 

@@ -202,6 +202,31 @@ Its two screenshots are captures of the real web app running against the repo's
 own end-to-end test harness: a scripted workflow and sample finance data, not a
 live model. The captions say "scripted test data" and must keep saying it.
 
+## The academic page
+
+`academic/index.html` is a separate page for MSc applications: research, a BSc
+thesis, teaching and awards, with projects framed as **question / method /
+result / limits** rather than as products. It shares `assets/css`, `assets/js`
+and every component above (Read more, the cards, the hero, print), so the two
+pages cannot drift apart visually.
+
+- **The thesis is the second section, not an entry in the project list.** For an
+  application it is the single most relevant piece of work, so it does not wait
+  its turn. Its card is the featured one on this page.
+- **Report counts, not percentages, when the sample is small.** LEARN-SO's A/B
+  has 35 and 20 questions, and every difference between the two engines is *one
+  question* (1 of 19 false "no data found" answers against 0, 12 against 13 of 14
+  numerical answers, 28 against 27 of 35 executions; the AdventureWorks numerical
+  check covers 2 questions). An earlier draft said "cut to 0% from 5.3% and 9.1%"
+  and "halved hallucinations", which presents one question as an effect size. An
+  admissions reader will check, so the page gives the counts and says why.
+- **The limits row is part of the result, not an apology.** The workflow is five
+  to eight times slower and fails one of its own four promotion criteria; both are
+  stated beside the result they qualify.
+- Both CV links on this page should point at the same file as the main page's
+  hero button. They did not when this was written (`Amir-Abdullah-Zakaria-CV.pdf`
+  against `Amir_Abdullah_Zakaria_CV.pdf`).
+
 ## Printing
 
 There is no separate PDF to maintain. `Ctrl`/`Cmd`+`P` on the live page is the
