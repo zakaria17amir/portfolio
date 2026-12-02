@@ -32,6 +32,10 @@ export const profile = {
     "The engineers I want to be like can hold both halves at once — the executive conversation about what is worth building, and the operational detail that makes it survive production. Most people are good at one. I am deliberately practising both, which is why every project here has a stated decision as well as a stack.",
     "I am not trying to be only a data person. Data engineering, machine learning, AI systems, backend and full-stack software — I have shipped in all of them and I care much less about the label on the role than about whether the thing is real, measured and running. Next I want to go deeper on ML and AI systems in production: evaluation, cost, latency and the unglamorous work of making a model trustworthy enough to act on.",
   ],
+  // The About block is clamped to five lines by Read more, so this paragraph is
+  // the only part a skimmer is guaranteed to see. It has to be the whole pitch.
+  aboutLead:
+    "I build systems that have to be right when nobody is checking them: a 125M-row Power BI model whose totals match the source to the cent, a stock-out test that cut false alarms from 21.5% to 4.8%, and an AI agent that can propose but never act without a person's approval. I am a final-year Computer Science student at ELTE in Budapest (graduating January 2027, CGPA 4.58/5.0, Stipendium Hungaricum Scholar) and a Data Analyst Intern at The Estée Lauder Companies, where automation I built returns over 100 hours a month.",
   photo: "assets/img/amir-abdullah-zakaria.jpg",
   links: {
     github: "https://github.com/zakaria17amir",
@@ -133,30 +137,52 @@ export const experience = [
 
 export const projects = [
   {
+    slug: "learn-so",
+    kind: "AI · Text-to-SQL",
+    title: "LEARN-SO",
+    tagline: "Natural-language database queries with business context, validated before they run",
+    // These two are captures of the real web app running against the end-to-end
+    // test harness (frontend/e2e/fake_api.py in that repo): a scripted workflow
+    // and sample finance data. The captions say so; keep them saying so.
+    shot: { src: "assets/img/projects/learnso-answer.jpg", caption: "Answer, SQL and rows in one view. The real web app on scripted test data." },
+    shot2: { src: "assets/img/projects/learnso-guardrail.jpg", caption: "A blocked write, as the UI shows it. The real web app on scripted test data." },
+    impact:
+      "Ask a database a question in plain English and get an answer you can trust \u2014 or a refusal. LEARN-SO is my BSc thesis: SQL written by a model runs only after five layers of validation, and its LangGraph workflow cut false \u201cno data found\u201d answers to 0% on both test datasets, from 5.3% and 9.1% with the plain pipeline. It retrieves your schema and business definitions first, so the model writes against your vocabulary. The layers are a regex pre-filter, a sqlglot AST guardrail (one SELECT, a function denylist), a schema check, EXPLAIN, and a critic that fails closed \u2014 then read-only execution with a statement timeout and a row cap. An empty or implausible result triggers a repair loop instead of a shrug. Retrieval is hybrid, dense vectors and keywords fused with RRF in pgvector, and the model is a config switch between Gemini, Anthropic and any OpenAI-compatible server. It ships as a FastAPI backend and a Next.js app with roles, per-dataset access, streamed steps, a SQL view, CSV export and an admin console. Measured on 55 questions across a finance and an AdventureWorks database with gemini-2.5-flash-lite: numerical accuracy 92.9% and 100%, guardrail accuracy 100%. The cost is on the page too \u2014 the graph workflow takes 25\u201335 s a question against about 4 s for the plain pipeline, and on finance its execution success (77.1%) trails the pipeline\u2019s (80.0%). 2,446 Python and 269 frontend tests.",
+    tags: ["Python", "LangGraph", "FastAPI", "Next.js", "TypeScript", "PostgreSQL + pgvector", "sqlglot", "Gemini / Anthropic / Ollama", "Docker", "Playwright"],
+    // Private repository: no `repo` link on purpose. The page says so and offers
+    // a walkthrough instead of a link that would 404 for every visitor.
+    repo: null,
+    privateRepo: true,
+    featured: true,
+  },
+  {
     slug: "retail-data-platform",
+    kind: "Data platform · ML · Agents",
     title: "Retail Data Platform",
     tagline: "CDC to lakehouse to dbt to ML to agents, on one laptop",
     shot: { src: "assets/img/projects/retail-late-delivery-shap.jpg", caption: "Why the late-delivery model says what it says, over 3,000 test orders." },
     impact:
-      "The whole chain on the real Olist dataset: Debezium CDC and a clickstream simulator stream into a Delta lakehouse, Spark builds typed silver with SCD2 dimensions, dbt and MetricFlow define gold once, and Airflow runs it. Nothing is dropped silently \u2014 bad payloads land in a quarantine and rule violations in a rejects table behind Great Expectations gates. On top sit a late-delivery model promoted only when it beats both baselines (test PR-AUC 0.134 against 0.055 and 0.104), a real-time recommender served from Feast, and a LangGraph analytics agent answering questions over those same metric definitions. The targets it misses are written down too: /recommend measures p95 140 ms against a 50 ms goal.",
+      "A retail platform where nothing is dropped silently: bad payloads land in a quarantine and rule violations in a rejects table, behind Great Expectations gates. Real Olist data flows from Debezium CDC through a Delta lakehouse and dbt gold marts to a late-delivery model that has to beat both baselines before it ships (test PR-AUC 0.134 against 0.055 and 0.104). Spark builds typed silver with SCD2 dimensions, MetricFlow defines every metric once, and Airflow runs it. On top sit a real-time recommender served from Feast and a LangGraph analytics agent that answers over those same metric definitions. The targets it misses are written down too: /recommend measures p95 140 ms against a 50 ms goal.",
     tags: ["Apache Spark", "Delta Lake", "Debezium CDC", "Redpanda / Kafka", "dbt + MetricFlow", "Airflow 3", "MLflow", "Feast", "LightGBM", "LangGraph", "Terraform", "Snowflake"],
     repo: "https://github.com/zakaria17amir/retail-data-platform",
     featured: true,
   },
   {
     slug: "store-performance-fabric",
+    kind: "BI · Microsoft Fabric",
     title: "Store Performance Cockpit",
     tagline: "End-to-end Power BI on Microsoft Fabric",
     shot: { src: "assets/img/projects/fabric-network-overview.jpg", caption: "Head office: is the network on plan, and which region is behind?" },
     shot2: { src: "assets/img/projects/fabric-fresh-availability.jpg", caption: "Category manager: where fresh sales are being lost, and to what." },
     impact:
-      "125M rows of real grocery sales through one governed star-schema model, answering a different question for the store manager, the regional manager, the category manager and head office. Dynamic row-level security from an access table and object-level security on cost, tested in the Service for four personas. A Python and DuckDB pipeline builds bronze \u2192 silver \u2192 gold in about two minutes and its data tests block the upload. It pulls four sources together \u2014 Kaggle files, an Azure SQL ERP, a weather API and a Databricks SQL warehouse for the stock-out and promo deep dive. Import beat Direct Lake on benchmark: all six heaviest page queries run under 500 ms and the full model refreshes in 13 minutes on an F2. Checking against the full data caught two real bugs \u2014 a mid-month final day that turned August like-for-like growth from \u25b27.9% into \u25bc46.5%, and a measure that blew F2\u2019s 1 GB per-query limit. PBIP and TMDL in Git, Best Practice Analyzer in CI, and a Dev \u2192 Test \u2192 Prod deployment pipeline.",
+      "125M rows of real grocery sales through one governed star-schema model whose totals match the source to the cent, answering a different question for the store manager, the regional manager, the category manager and head office. Dynamic row-level security from an access table and object-level security on cost, tested in the Service for four personas. A Python and DuckDB pipeline builds bronze \u2192 silver \u2192 gold in about two minutes and its data tests block the upload. It pulls four sources together \u2014 Kaggle files, an Azure SQL ERP, a weather API and a Databricks SQL warehouse for the stock-out and promo deep dive. Import beat Direct Lake on benchmark: all six heaviest page queries run under 500 ms and the full model refreshes in 13 minutes on an F2. Checking against the full data caught two real bugs \u2014 a mid-month final day that turned August like-for-like growth from \u25b27.9% into \u25bc46.5%, and a measure that blew F2\u2019s 1 GB per-query limit. PBIP and TMDL in Git, Best Practice Analyzer in CI, and a Dev \u2192 Test \u2192 Prod deployment pipeline.",
     tags: ["Microsoft Fabric", "Power BI", "TMDL / PBIP", "DAX", "Power Query M", "Azure SQL", "Databricks SQL", "DuckDB", "Python", "GitHub Actions"],
     repo: "https://github.com/zakaria17amir/store-performance-fabric",
     featured: true,
   },
   {
     slug: "qgate-agent",
+    kind: "AI agent · Human-in-the-loop",
     title: "qgate-agent",
     tagline: "Human-in-the-loop containment for end-of-line manufacturing tests",
     shot: { src: "assets/img/projects/qgate-case.jpg", caption: "The order the agent proposes, with its evidence." },
@@ -169,6 +195,7 @@ export const projects = [
   },
   {
     slug: "yieldlens",
+    kind: "AI agent · Web3",
     title: "YieldLens",
     tagline: "An agent desk that argues a yield decision, then executes it on-chain",
     shot: { src: "assets/img/projects/yieldlens-desk.jpg", caption: "Two advocates argue; the risk officer has to answer both." },
@@ -181,6 +208,7 @@ export const projects = [
   },
   {
     slug: "favorita-stockout-promo",
+    kind: "Data engineering · Databricks",
     title: "Favorita stock-out & promo analysis",
     tagline: "PySpark and Spark SQL on Databricks, bronze \u2192 silver \u2192 gold",
     shot: { src: "assets/img/projects/favorita-promo-payback.jpg", caption: "Net lift per family, with 95% confidence intervals." },
@@ -193,6 +221,7 @@ export const projects = [
   },
   {
     slug: "telecom-expense-analytics",
+    kind: "BI · Power BI",
     title: "Telecom Expense & Service Management Analytics",
     tagline: "An enterprise Power BI solution across five carriers",
     shot: { src: "assets/img/projects/telecom-executive-overview.jpg", caption: "Executive Overview \u2014 spend, savings and fleet in one page." },
@@ -208,6 +237,7 @@ export const projects = [
   },
   {
     slug: "preflight",
+    kind: "AI tooling · Cost benchmark",
     shot: { src: "assets/img/projects/preflight-dashboard.jpg", caption: "preflight's own results dashboard, rendered from the benchmark data committed in the repository." },
     shot2: { src: "assets/img/projects/preflight-arm-cost.jpg", caption: "Total cost per arm across the five bugs." },
     title: "preflight",
@@ -223,6 +253,7 @@ export const projects = [
   },
   {
     slug: "tracky",
+    kind: "Full-stack · Laravel + React",
     shot: { src: "assets/img/projects/tracky-dashboard.jpg", caption: "A user-built dashboard in Tracky. Every widget here was configured in the UI, not coded." },
     shot2: { src: "assets/img/projects/tracky-widget-configurator.jpg", caption: "The widget builder: the metric's type decides which charts are offered." },
     title: "Tracky — Personal Analytics Dashboard",
@@ -236,6 +267,7 @@ export const projects = [
   },
   {
     slug: "fintrack",
+    kind: "Full-stack · Laravel + React",
     title: "FinTrack — Self-hosted Finance Tracker",
     tagline: "A Laravel 13 app over a single SQLite file you own",
     shot: { src: "assets/img/projects/fintrack-reports.jpg", caption: "The reports page \u2014 React and Recharts inside the Blade app." },
