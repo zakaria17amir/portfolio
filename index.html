@@ -160,6 +160,8 @@
 
     <main id="main">
       <!-- Hero -->
+      <div class="relative isolate">
+      <div class="hero-bg" aria-hidden="true"></div>
       <section class="mx-auto max-w-5xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
         <img
           src="assets/img/amir-abdullah-zakaria.jpg"
@@ -206,45 +208,52 @@
           </p>
         </div>
 
-        <p class="enter enter-3 measure mt-6 flex items-start gap-2.5 text-sm text-accent dark:text-accent-dark">
-          <span class="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-accent dark:bg-accent-dark" aria-hidden="true"></span>
-          Open to software, data, ML and AI engineering roles from January 2027
-        </p>
+        <div class="enter enter-3 mt-7 flex flex-wrap items-center gap-2.5">
+          <p class="pill text-accent dark:text-accent-dark">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Open to software, data, ML &amp; AI roles from January 2027
+          </p>
+          <a href="#learn-so" class="pill print:hidden">
+            <span class="pill-tag">New</span>
+            <span>LEARN-SO &mdash; my BSc thesis on text-to-SQL you can trust</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
 
         <!--
           The scan strip. A recruiter reads numbers before sentences, so every
           claim the page makes later in prose has its number sitting here first.
         -->
         <dl
-          class="enter enter-4 mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-6 dark:border-line-dark"
+          class="enter enter-4 mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
         >
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">100+</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">hours a month returned by automation</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">16+</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">reporting &amp; governance processes automated</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">10M+</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">records processed across Python and Spark pipelines</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">600+</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">IT tickets triaged for a global user base</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">1st</dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">place, INEC 2026 engineering competition; 2nd at Cognition LaunchLoop</dd>
           </div>
-          <div>
+          <div class="metric">
             <dt class="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">4.58<span class="text-base font-normal text-muted dark:text-muted-dark">/5.0</span></dt>
             <dd class="mt-1 text-xs leading-[1.5] text-muted dark:text-muted-dark">CGPA, Stipendium Hungaricum Scholar</dd>
           </div>
         </dl>
 
-        <div class="enter enter-4 mt-10 flex flex-wrap gap-3">
+        <div class="enter enter-4 mt-10 flex flex-wrap gap-3 print:hidden">
           <a
             href="assets/Amir_Abdullah_Zakaria_CV.pdf"
             download
@@ -273,10 +282,23 @@
           >
         </div>
 
+        <!--
+          Print-only contact block. The buttons above say "Email" and "LinkedIn";
+          on paper a label with no address is useless, so these are swapped for
+          the addresses themselves. JS fills the email in; the text before it
+          runs is the readable fallback.
+        -->
+        <p class="mt-8 hidden text-sm leading-[1.7] text-muted print:block dark:text-muted-dark">
+          <a data-email="text" href="#contact">mailtoamir17 [at] gmail [dot] com</a><br />
+          linkedin.com/in/amir-abdullah-zakaria &middot; github.com/zakaria17amir<br />
+          zakaria17amir.github.io/portfolio
+        </p>
+
         <p class="enter enter-4 mt-8 text-sm text-muted dark:text-muted-dark">
           Budapest, Hungary
         </p>
       </section>
+      </div>
 
       <!-- About -->
       <section id="about" class="border-t border-line dark:border-line-dark">
@@ -286,22 +308,35 @@
           <h2 class="mb-6 text-sm font-semibold text-muted dark:text-muted-dark lg:mb-0 lg:pt-1.5">
             About
           </h2>
-          <div>
+
+          <!--
+            The first paragraph is the only one a skimmer is guaranteed to see:
+            Read more clamps this block to five lines. It is written to be the
+            whole pitch on its own — what I build, three proofs, who I am — and
+            everything under it is supporting detail.
+          -->
+          <div class="rm" data-readmore data-readmore-label="about me">
+            <div class="rm-body measure space-y-5">
             <p>
-              I am a final-year Computer Science student at <span class="hl">ELTE in Budapest</span>,
-              graduating in January 2027 with a CGPA of 4.58 out of 5.0 as a
-              <span class="hl">Stipendium Hungaricum Scholar</span>.
+              I build systems that have to be <span class="hl">right when nobody is checking
+              them</span>: a 125M-row Power BI model whose
+              <span class="hl">totals match the source to the cent</span>, a stock-out test that
+              cut false alarms from <span class="hl">21.5% to 4.8%</span>, and an AI agent that
+              can <span class="hl">propose but never act</span> without a person&rsquo;s approval.
+              I am a final-year Computer Science student at
+              <span class="hl">ELTE in Budapest</span> (graduating January 2027, CGPA 4.58/5.0,
+              <span class="hl">Stipendium Hungaricum Scholar</span>) and a Data Analyst Intern at
+              <span class="hl">The Estée Lauder Companies</span>, where automation I built
+              returns <span class="hl">over 100 hours a month</span>.
             </p>
             <p>
-              For the past year I have been a <span class="hl">Data Analyst Intern at The Estée
-              Lauder Companies</span>, working on the platform behind procurement, demand
-              management and finance. I turned scattered spreadsheets into a production
-              <span class="hl">Power BI star-schema model</span> for vendor closing and savings
-              tracking, <span class="hl">automated 16+ reporting and governance processes that
-              save over 100 hours a month</span>, and cleaned 100,000+ records that had been
-              quietly corrupting reports. I also administer Upland PSA for a worldwide user
-              base, triaging 600+ tickets and managing <span class="hl">Azure AD</span> access
-              groups.
+              For the past year at Estée Lauder I have worked on the platform behind
+              procurement, demand management and finance. I turned scattered spreadsheets into a
+              production <span class="hl">Power BI star-schema model</span> for vendor closing
+              and savings tracking, <span class="hl">automated 16+ reporting and governance
+              processes</span>, and cleaned 100,000+ records that had been quietly corrupting
+              reports. I also administer Upland PSA for a worldwide user base, triaging 600+
+              tickets and managing <span class="hl">Azure AD</span> access groups.
             </p>
             <p>
               In ELTE&rsquo;s <span class="hl">Numerical Analysis Modeling Lab</span> I benchmark
@@ -311,17 +346,19 @@
               the PhysioNet Challenge 2020 dataset.
             </p>
             <p>
-              Outside that I build things end to end and then measure them. Most recently that has
-              meant data platforms at real scale: a <span class="hl">PySpark pipeline over 42.8M
-              rows</span> of grocery sales on Databricks, where a negative binomial run test cuts
-              the stock-out false-positive rate from 21.5% to 4.8%; a
-              <span class="hl">125M-row Power BI model on Microsoft Fabric</span> with row-level
-              security and CI quality gates; and a six-page
-              <span class="hl">telecom expense analytics</span> solution for an enterprise mobility
-              team.
+              Outside that I build things end to end and then measure them. My BSc thesis,
+              <span class="hl">LEARN-SO</span>, is a text-to-SQL agent that has to survive five
+              layers of validation before it touches a database. The
+              <span class="hl">Retail Data Platform</span> carries real e-commerce data from
+              change-data-capture through a lakehouse and dbt to ML and agents. On Databricks, a
+              negative binomial run test over <span class="hl">42.8M rows</span> of grocery sales
+              is what cut the false-alarm rate; on Microsoft Fabric, a
+              <span class="hl">125M-row Power BI model</span> carries row-level security and CI
+              quality gates; and a six-page <span class="hl">telecom expense analytics</span>
+              solution serves an enterprise mobility team.
             </p>
             <p>
-              Before those, <span class="hl">preflight</span> — a briefing layer that runs ahead of
+              <span class="hl">preflight</span> — a briefing layer that runs ahead of
               a coding agent and routes cheap work to cheap models — took
               <span class="hl">second place at the Cognition LaunchLoop hackathon</span> on the
               strength of a cost benchmark, including the result that argued against my own
@@ -369,7 +406,8 @@
                 </p>
               </div>
             </div>
-        </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -544,15 +582,79 @@
 
           <div>
             <p class="measure text-muted dark:text-muted-dark">
-              Nine projects across
+              Ten projects across
               <span class="hl">data engineering, BI, AI agents and full-stack software</span>.
               These are the ones I can talk through end to end, so they are the ones here rather
-              than everything I have built. Each links to the code, and to a writeup where there
-              is one — and every screenshot is a real capture of the running thing.
+              than everything I have built. Every screenshot is a real capture, and where the
+              data behind one is a test fixture, the caption says so.
             </p>
 
-            <ul class="mt-10 space-y-12">
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+            <ul class="mt-10 space-y-8">
+              <li id="learn-so" class="card card-featured">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="flex flex-wrap items-center gap-3">
+                    <span class="card-num" aria-hidden="true"></span>
+                    <span class="card-flag">Featured &middot; BSc thesis</span>
+                  </span>
+                  <span class="card-kind">AI &middot; Text-to-SQL</span>
+                </div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <figure class="shot">
+                    <img
+                      src="assets/img/projects/learnso-answer.jpg"
+                      width="920"
+                      height="575"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[16/10] w-full object-cover object-left-top"
+                      alt="LEARN-SO answering &ldquo;How many invoices per country?&rdquo;: the sentence &ldquo;Germany has the most invoices (14), followed by France (9)&rdquo;, the generated SQL marked 1 attempt and ok, and a sortable result table."
+                    />
+                    <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Answer, SQL and rows in one view. The real web app on scripted test data.</figcaption>
+                  </figure>
+                  <figure class="shot hidden sm:flex">
+                    <img
+                      src="assets/img/projects/learnso-guardrail.jpg"
+                      width="920"
+                      height="575"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[16/10] w-full object-cover object-left-top"
+                      alt="LEARN-SO stopping the request &ldquo;Delete every invoice&rdquo;: an amber banner reads &ldquo;The question was stopped by a safety check. Only read-only SELECT statements are allowed.&rdquo; with stage guardrail and zero rows."
+                    />
+                    <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">A blocked write, as the UI shows it. The real web app on scripted test data.</figcaption>
+                  </figure>
+                </div>
+                </div>
+
+                <div class="measure mt-6">
+                  <h4 class="text-lg font-semibold tracking-tight">LEARN-SO</h4>
+                  <p class="mt-1 text-sm text-muted dark:text-muted-dark">Natural-language database queries with business context, validated before they run</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>Ask a database a question in plain English and get an answer you can trust &mdash; or a refusal. LEARN-SO is my BSc thesis: SQL written by a model runs only after <span class="hl">five layers of validation</span>, and its LangGraph workflow <span class="hl">cut false &ldquo;no data found&rdquo; answers to 0%</span> on both test datasets, from 5.3% and 9.1% with the plain pipeline. It retrieves your schema and business definitions first, so the model writes against your vocabulary. The layers are a regex pre-filter, a sqlglot AST guardrail (one SELECT, a function denylist), a schema check, <code class="font-mono text-[0.95em]">EXPLAIN</code>, and a critic that <span class="hl">fails closed</span> &mdash; then read-only execution with a statement timeout and a row cap. An empty or implausible result triggers a repair loop instead of a shrug. Retrieval is hybrid, dense vectors and keywords fused with RRF in pgvector, and the model is a config switch between Gemini, Anthropic and any OpenAI-compatible server. It ships as a FastAPI backend and a Next.js app with roles, per-dataset access, streamed steps, a SQL view, CSV export and an admin console. Measured on <span class="hl">55 questions</span> across a finance and an AdventureWorks database with gemini-2.5-flash-lite: numerical accuracy 92.9% and 100%, guardrail accuracy 100%. The cost is on the page too &mdash; the graph workflow takes 25&ndash;35&nbsp;s a question against about 4&nbsp;s for the plain pipeline, and on finance its execution success (77.1%) trails the pipeline&rsquo;s (80.0%). 2,446 Python and 269 frontend tests.</p></div></div>
+                </div>
+
+                <ul class="mt-5 flex flex-wrap gap-1.5">
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Python</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">LangGraph</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">FastAPI</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Next.js</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">TypeScript</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">PostgreSQL + pgvector</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">sqlglot</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Gemini / Anthropic / Ollama</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Docker</li>
+                  <li class="rounded bg-raised px-2 py-1 font-mono text-xs text-muted dark:bg-raised-dark dark:text-muted-dark">Playwright</li>
+                </ul>
+                <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted dark:text-muted-dark">
+                  <span>Private repository &mdash; a walkthrough of the code is available on request.</span>
+                </p>
+              </li>
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">Data platform &middot; ML &middot; Agents</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -567,11 +669,12 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Why the late-delivery model says what it says, over 3,000 test orders.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">Retail Data Platform</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">CDC to lakehouse to dbt to ML to agents, on one laptop</p>
-                  <p class="mt-3 leading-[1.7]">The whole chain on the real Olist dataset: Debezium CDC and a clickstream simulator stream into a <span class="hl">Delta lakehouse</span>, Spark builds typed silver with SCD2 dimensions, dbt and MetricFlow define gold once, and Airflow runs it. <span class="hl">Nothing is dropped silently</span> &mdash; bad payloads land in a quarantine and rule violations in a rejects table behind Great Expectations gates. On top sit a late-delivery model promoted only when it <span class="hl">beats both baselines</span> (test PR-AUC 0.134 against 0.055 and 0.104), a real-time recommender served from Feast, and a <span class="hl">LangGraph analytics agent</span> answering questions over those same metric definitions. The targets it misses are written down too: <code class="font-mono text-[0.95em]">/recommend</code> measures p95 140&nbsp;ms against a 50&nbsp;ms goal.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>A retail platform where <span class="hl">nothing is dropped silently</span>: bad payloads land in a quarantine and rule violations in a rejects table, behind Great Expectations gates. Real Olist data flows from Debezium CDC through a Delta lakehouse and dbt gold marts to a late-delivery model that has to <span class="hl">beat both baselines</span> before it ships (test PR-AUC 0.134 against 0.055 and 0.104). Spark builds typed silver with SCD2 dimensions, MetricFlow defines every metric once, and Airflow runs it. On top sit a real-time recommender served from Feast and a <span class="hl">LangGraph analytics agent</span> that answers over those same metric definitions. The targets it misses are written down too: <code class="font-mono text-[0.95em]">/recommend</code> measures p95 140&nbsp;ms against a 50&nbsp;ms goal.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -592,7 +695,12 @@
                   <a href="https://github.com/zakaria17amir/retail-data-platform" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">BI &middot; Microsoft Fabric</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -619,11 +727,12 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Category manager: where fresh sales are being lost, and to what.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">Store Performance Cockpit</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">End-to-end Power BI on Microsoft Fabric</p>
-                  <p class="mt-3 leading-[1.7]"><span class="hl">125M rows</span> of real grocery sales through one governed star-schema model, answering a different question for the store manager, the regional manager, the category manager and head office. <span class="hl">Dynamic row-level security</span> from an access table and object-level security on cost, tested in the Service for four personas. A Python and DuckDB pipeline builds bronze &rarr; silver &rarr; gold in <span class="hl">about two minutes</span> and its data tests block the upload. It pulls four sources together &mdash; Kaggle files, an Azure SQL ERP, a weather API and a <span class="hl">Databricks SQL warehouse</span> for the stock-out and promo deep dive. Import beat Direct Lake on benchmark: all six heaviest page queries run <span class="hl">under 500&nbsp;ms</span> and the full model refreshes in <span class="hl">13 minutes on an F2</span>. Checking against the full data caught two real bugs &mdash; a mid-month final day that turned August like-for-like growth from <span class="hl">&#9650;7.9% into &#9660;46.5%</span>, and a measure that blew F2&rsquo;s 1&nbsp;GB per-query limit. PBIP and TMDL in Git, <span class="hl">Best Practice Analyzer in CI</span>, and a Dev &rarr; Test &rarr; Prod deployment pipeline.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p><span class="hl">125M rows</span> of real grocery sales through one governed star-schema model whose <span class="hl">totals match the source to the cent</span>, answering a different question for the store manager, the regional manager, the category manager and head office. <span class="hl">Dynamic row-level security</span> from an access table and object-level security on cost, tested in the Service for four personas. A Python and DuckDB pipeline builds bronze &rarr; silver &rarr; gold in <span class="hl">about two minutes</span> and its data tests block the upload. It pulls four sources together &mdash; Kaggle files, an Azure SQL ERP, a weather API and a <span class="hl">Databricks SQL warehouse</span> for the stock-out and promo deep dive. Import beat Direct Lake on benchmark: all six heaviest page queries run <span class="hl">under 500&nbsp;ms</span> and the full model refreshes in <span class="hl">13 minutes on an F2</span>. Checking against the full data caught two real bugs &mdash; a mid-month final day that turned August like-for-like growth from <span class="hl">&#9650;7.9% into &#9660;46.5%</span>, and a measure that blew F2&rsquo;s 1&nbsp;GB per-query limit. PBIP and TMDL in Git, <span class="hl">Best Practice Analyzer in CI</span>, and a Dev &rarr; Test &rarr; Prod deployment pipeline.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -642,7 +751,12 @@
                   <a href="https://github.com/zakaria17amir/store-performance-fabric" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">AI agent &middot; Human-in-the-loop</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -669,11 +783,12 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Nothing is held until a person approves or amends it.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">qgate-agent</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">Human-in-the-loop containment for end-of-line manufacturing tests</p>
-                  <p class="mt-3 leading-[1.7]">When a vehicle fails its end-of-line test, someone has to decide in minutes how many to quarantine. qgate correlates the failure against <span class="hl">build genealogy and station drift</span>, writes a containment order with its evidence, and <span class="hl">requires a person to approve, amend or reject it</span> before anything is held — every tool read-only except the one that asks. Scored on fifty golden scenarios, including the ones where the right answer is to propose nothing. Now released at <span class="hl">v1.0.0</span> and proved under chaos: every pending decision survived an agent restart, a 20-second MES outage mid-commit still left <span class="hl">exactly one hold</span>, and 138,624 simulated events arrived with <span class="hl">none lost</span>. Proposals are ready in 5.8&nbsp;s p95 against a 30&nbsp;s target.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>When a vehicle fails its end-of-line test, someone has to decide in minutes how many to quarantine. qgate correlates the failure against <span class="hl">build genealogy and station drift</span>, writes a containment order with its evidence, and <span class="hl">requires a person to approve, amend or reject it</span> before anything is held — every tool read-only except the one that asks. Scored on fifty golden scenarios, including the ones where the right answer is to propose nothing. Now released at <span class="hl">v1.0.0</span> and proved under chaos: every pending decision survived an agent restart, a 20-second MES outage mid-commit still left <span class="hl">exactly one hold</span>, and 138,624 simulated events arrived with <span class="hl">none lost</span>. Proposals are ready in 5.8&nbsp;s p95 against a 30&nbsp;s target.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -691,7 +806,12 @@
                   <a href="https://github.com/zakaria17amir/Qgate-Agent" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">AI agent &middot; Web3</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -718,11 +838,12 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">The caps the agent moves inside are the user&rsquo;s, and on-chain.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">YieldLens</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">An agent desk that argues a yield decision, then executes it on-chain</p>
-                  <p class="mt-3 leading-[1.7]">Two LLM advocates argue fixed against floating yield, a risk officer has to answer every argument, and deterministic code executes the verdict. The honesty rules live in code rather than prompts: an argument that does not <span class="hl">cite a real field</span> of the market snapshot is rejected, data older than twelve hours <span class="hl">forces a veto</span>, and an expired market forces the fixed allocation to zero. On-chain the agent key can only move between two allow-listed vaults, for users who opted in, inside each user&rsquo;s own cap and cooldown &mdash; there is <span class="hl">no path to withdraw to any other address</span>. Thirty golden cases plus Foundry fuzz and invariant tests, and the recorded replay is reported as it came out: over the ninety days measured the desk landed <span class="hl">between</span> always-fixed and always-floating, not above them.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>Two LLM advocates argue fixed against floating yield, a risk officer has to answer every argument, and deterministic code executes the verdict. The honesty rules live in code rather than prompts: an argument that does not <span class="hl">cite a real field</span> of the market snapshot is rejected, data older than twelve hours <span class="hl">forces a veto</span>, and an expired market forces the fixed allocation to zero. On-chain the agent key can only move between two allow-listed vaults, for users who opted in, inside each user&rsquo;s own cap and cooldown &mdash; there is <span class="hl">no path to withdraw to any other address</span>. Thirty golden cases plus Foundry fuzz and invariant tests, and the recorded replay is reported as it came out: over the ninety days measured the desk landed <span class="hl">between</span> always-fixed and always-floating, not above them.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -741,7 +862,12 @@
                   <a href="https://github.com/zakaria17amir/yieldlens" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">Data engineering &middot; Databricks</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -768,11 +894,12 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Why the run test is negative binomial, not Poisson.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">Favorita stock-out &amp; promo analysis</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">PySpark and Spark SQL on Databricks, bronze → silver → gold</p>
-                  <p class="mt-3 leading-[1.7]">Twelve months of real grocery sales — <span class="hl">54 stores, 42.8M rows</span> — and two questions answered with statistics you can explain in one sentence. A <span class="hl">negative binomial run test</span> with Benjamini&ndash;Hochberg control cuts the stock-out flag rate from Poisson&rsquo;s 21.5% to <span class="hl">4.8%</span>, because 99% of store-items vary more than Poisson allows. Promotions pay back in <span class="hl">23 of 29 families</span> — but not in fresh food, once the week after is counted. The full year runs as a <span class="hl">Databricks Job deployed by GitHub Actions</span> on every merge, and its gold tables are <span class="hl">read live by the Power BI cockpit above</span>.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>Twelve months of real grocery sales — <span class="hl">54 stores, 42.8M rows</span> — and two questions answered with statistics you can explain in one sentence. A <span class="hl">negative binomial run test</span> with Benjamini&ndash;Hochberg control cuts the stock-out flag rate from Poisson&rsquo;s 21.5% to <span class="hl">4.8%</span>, because 99% of store-items vary more than Poisson allows. Promotions pay back in <span class="hl">23 of 29 families</span> — but not in fresh food, once the week after is counted. The full year runs as a <span class="hl">Databricks Job deployed by GitHub Actions</span> on every merge, and its gold tables are <span class="hl">read live by the Power BI cockpit above</span>.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -788,7 +915,12 @@
                   <a href="https://github.com/zakaria17amir/favorita-stockout-promo-databricks" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">BI &middot; Power BI</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -815,6 +947,7 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Where the waste is: zero-use lines, stale owners, carrier drift.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <figure class="shot mt-3">
                   <img
@@ -831,7 +964,7 @@
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">Telecom Expense &amp; Service Management Analytics</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">An enterprise Power BI solution across five carriers</p>
-                  <p class="mt-3 leading-[1.7]">Mobile spend, device fleet health, cost-saving initiatives, data quality and service-desk performance for a large enterprise&rsquo;s mobility function, in <span class="hl">one semantic model</span>. Six report pages, <span class="hl">150+ visuals and 49 KPI cards</span>, with fiscal-year time intelligence and month-over-month variance. Built against a real corporate team&rsquo;s requirements and published on a <span class="hl">fully synthetic dataset</span> — the model, measures and design are unchanged, the names and numbers are not real.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>Mobile spend, device fleet health, cost-saving initiatives, data quality and service-desk performance for a large enterprise&rsquo;s mobility function, in <span class="hl">one semantic model</span>. Six report pages, <span class="hl">150+ visuals and 49 KPI cards</span>, with fiscal-year time intelligence and month-over-month variance. Built against a real corporate team&rsquo;s requirements and published on a <span class="hl">fully synthetic dataset</span> — the model, measures and design are unchanged, the names and numbers are not real.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -846,7 +979,12 @@
                   <a href="https://github.com/zakaria17amir/telecom-expense-analytics-powerbi" target="_blank" rel="noopener" class="text-accent hover:underline dark:text-accent-dark">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">AI tooling &middot; Cost benchmark</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -873,6 +1011,7 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Cost per arm. E — starting cheap with a cap — is the tallest.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <p class="mb-2">
@@ -880,7 +1019,7 @@
                   </p>
                   <h4 class="text-lg font-semibold tracking-tight">preflight</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">A tech-lead pass that runs before a coding agent does</p>
-                  <p class="mt-3 leading-[1.7]">Scans a repository for <span class="hl">zero tokens</span>, has a cheap model write a short brief, lets the cheap model attempt the fix first, and escalates with a distilled post-mortem when it fails. Benchmarked over <span class="hl">45 runs across nine arms</span>: a $0.01 brief let Haiku match Sonnet at <span class="hl">32% less cost</span>, and the same brief handed to a GPT agent through a different CLI held at <span class="hl">74% less</span>.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>Scans a repository for <span class="hl">zero tokens</span>, has a cheap model write a short brief, lets the cheap model attempt the fix first, and escalates with a distilled post-mortem when it fails. Benchmarked over <span class="hl">45 runs across nine arms</span>: a $0.01 brief let Haiku match Sonnet at <span class="hl">32% less cost</span>, and the same brief handed to a GPT agent through a different CLI held at <span class="hl">74% less</span>.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -897,7 +1036,12 @@
                   <a href="https://github.com/zakaria17amir/preflight-agent" target="_blank" rel="noopener" class="hover:underline">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">Full-stack &middot; Laravel + React</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -924,11 +1068,12 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">The widget builder: the metric's type decides the charts offered.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">Tracky — Personal Analytics Dashboard</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">A Laravel 13 REST API and a React 19 TypeScript SPA</p>
-                  <p class="mt-3 leading-[1.7]">You define the metrics and the app adapts around them: <span class="hl">one type column</span> drives the logging input, the chart types the widget builder offers and the summary maths. Dashboards compose line, bar, stat, streak and <span class="hl">D3 calendar heatmap</span> widgets, and load every widget&rsquo;s metric, points and summary in <span class="hl">a single GraphQL query</span> rather than one REST call each. Every record is <span class="hl">owner-scoped at three independent server-side layers</span>, covered by <span class="hl">95 tests</span> across PHPUnit, Vitest and Cypress.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>You define the metrics and the app adapts around them: <span class="hl">one type column</span> drives the logging input, the chart types the widget builder offers and the summary maths. Dashboards compose line, bar, stat, streak and <span class="hl">D3 calendar heatmap</span> widgets, and load every widget&rsquo;s metric, points and summary in <span class="hl">a single GraphQL query</span> rather than one REST call each. Every record is <span class="hl">owner-scoped at three independent server-side layers</span>, covered by <span class="hl">95 tests</span> across PHPUnit, Vitest and Cypress.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -946,7 +1091,12 @@
                   <a href="https://github.com/zakaria17amir/Tracky" target="_blank" rel="noopener" class="hover:underline">View code</a>
                 </p>
               </li>
-              <li class="border-t border-line pt-10 first:border-0 first:pt-0 dark:border-line-dark">
+              <li class="card">
+                <div class="card-top">
+                <div class="card-head">
+                  <span class="card-num" aria-hidden="true"></span>
+                  <span class="card-kind">Full-stack &middot; Laravel + React</span>
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <figure class="shot">
                     <img
@@ -973,11 +1123,12 @@
                     <figcaption class="border-t border-line px-3 py-2 text-xs text-muted dark:border-line-dark dark:text-muted-dark">Transactions, filtered by account, category, type and date.</figcaption>
                   </figure>
                 </div>
+                </div>
 
                 <div class="measure mt-6">
                   <h4 class="text-lg font-semibold tracking-tight">FinTrack — Self-hosted Finance Tracker</h4>
                   <p class="mt-1 text-sm text-muted dark:text-muted-dark">A Laravel 13 app over a single SQLite file you own</p>
-                  <p class="mt-3 leading-[1.7]">Accounts, transactions, category budgets and reports, without handing a third party read access to a bank. The interesting constraint is <span class="hl">shared household accounts</span>: ownership and view-or-edit permission live on the pivot and are enforced server-side on every route. The reports page is <span class="hl">React 19 and TypeScript inside the Blade app</span> — filters that update the figures without a reload, backed by an endpoint that computes every one in <span class="hl">three grouped SQL queries</span>. 62 tests, and every green push publishes a <span class="hl">Docker image to GHCR</span>.</p>
+                  <div class="rm" data-readmore><div class="rm-body mt-3"><p>Accounts, transactions, category budgets and reports, without handing a third party read access to a bank. The interesting constraint is <span class="hl">shared household accounts</span>: ownership and view-or-edit permission live on the pivot and are enforced server-side on every route. The reports page is <span class="hl">React 19 and TypeScript inside the Blade app</span> — filters that update the figures without a reload, backed by an endpoint that computes every one in <span class="hl">three grouped SQL queries</span>. 62 tests, and every green push publishes a <span class="hl">Docker image to GHCR</span>.</p></div></div>
                 </div>
 
                 <ul class="mt-5 flex flex-wrap gap-1.5">
@@ -1382,12 +1533,13 @@
       <div
         class="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 dark:text-muted-dark"
       >
-        <p>© 2026 Amir Abdullah Zakaria</p>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <p>© 2026 Amir Abdullah Zakaria<span class="hidden print:inline"> &middot; zakaria17amir.github.io/portfolio</span></p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 print:hidden">
           <a data-email href="#contact" class="hover:text-accent dark:hover:text-accent-dark">Email</a>
           <a href="https://www.linkedin.com/in/amir-abdullah-zakaria" target="_blank" rel="noopener" class="hover:text-accent dark:hover:text-accent-dark">LinkedIn</a>
           <a href="https://github.com/zakaria17amir" target="_blank" rel="noopener" class="hover:text-accent dark:hover:text-accent-dark">GitHub</a>
           <a href="https://github.com/zakaria17amir/portfolio" target="_blank" rel="noopener" class="hover:text-accent dark:hover:text-accent-dark">Source</a>
+          <button id="print-page" type="button" class="hidden hover:text-accent dark:hover:text-accent-dark">Print / save as PDF</button>
         </div>
       </div>
     </footer>
